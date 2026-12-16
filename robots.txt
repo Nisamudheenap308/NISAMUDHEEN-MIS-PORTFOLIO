@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+
+# Update the Sitemap URL once deployed to your custom domain or Vercel URL
+# Sitemap: https://your-domain.vercel.app/sitemap.xml
