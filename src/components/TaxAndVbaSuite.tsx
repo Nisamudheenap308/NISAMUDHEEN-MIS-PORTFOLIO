@@ -687,7 +687,7 @@ export default function TaxAndVbaSuite() {
       <div className="container">
         <div className="section-header-row">
           <div>
-            <p className="section-kicker">04. Interactive UAE Tax &amp; VBA Suite</p>
+            <p className="section-kicker">06. Interactive UAE Tax &amp; VBA Suite</p>
             <h2 className="section-title">
               UAE VAT, Corporate Tax &amp; Excel/VBA Automation
             </h2>

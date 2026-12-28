@@ -72,10 +72,10 @@ export interface SystemsPipelineLayer {
 
 export const PROFILE = {
   name: 'Nisamudheen Aliparampil',
-  headline: 'Financial precision, built for compliance and scale.',
-  roleLine: 'Dubai, UAE · Accountant · Finance & Compliance · Process Automation',
+  headline: 'Turning ledger data into variance insights and executive decisions.',
+  roleLine: 'Dubai, UAE · Financial Analyst · Dashboards & BI · Payroll & Accounting',
   summary:
-    'Detail-oriented Accountant with 6+ years of experience across financial accounting, MIS reporting, UAE VAT filing, UAE Corporate Tax compliance, statutory audit support, and operational finance in the UAE and India. Combines full-cycle general ledger discipline with financial systems modeling, Excel, Power Query, Google Apps Script, and AI-assisted validation workflows.',
+    'Detail-oriented Financial Analyst and Accountant with 6+ years of experience across financial analysis, executive dashboard creation, budget-vs-actual variance analysis, HR payroll & WPS processing, UAE end-of-service gratuity (EOSB) & leave tracking, MIS reporting, full-cycle accounting, UAE VAT filing, and Corporate Tax compliance in the UAE and India. Combines rigorous general ledger control with dynamic Excel, Power Query, BI dashboards, VBA automation, and structured forecasting models.',
   phone: '+971 50 569 4025',
   phoneHref: 'tel:+971505694025',
   whatsappHref: 'https://wa.me/971505694025',
@@ -94,32 +94,37 @@ export const PROFILE = {
 export const HERO_PILLARS = [
   {
     id: 'accuracy',
-    label: 'Financial Accuracy',
+    label: 'Accounting & Audit',
     tone: 'navy' as const,
     href: '#experience',
     summary: 'Full-cycle GL ownership & 3 consecutive years of zero audit discrepancies.',
   },
   {
     id: 'growth',
-    label: 'Business Growth',
+    label: 'Dashboards & BI',
     tone: 'gold' as const,
-    href: '#automation',
-    summary: 'Finance systems modeling, MIS reporting, and automated Power Query workflows.',
+    href: '#analytics',
+    summary: 'Executive KPI dashboards, interactive Power Query & Excel/BI reporting packs.',
   },
   {
     id: 'insights',
-    label: 'Strategic Insights',
+    label: 'Variance Analysis',
     tone: 'navy' as const,
-    href: '#competencies',
-    summary: 'IFRS-aligned reporting, UAE VAT filing, Corporate Tax compliance, and MIS clarity.',
+    href: '#analytics',
+    summary: 'Budget-vs-actual bridges, margin decomposition, and root-cause commentary.',
   },
 ];
 
 export const KEY_HIGHLIGHTS = [
   {
     value: '6+ Years',
-    label: 'Financial & MIS Reporting',
-    context: 'Cross-border experience in UAE & India',
+    label: 'Financial Analysis & Accounting',
+    context: 'Full-cycle GL, MIS & FP&A across UAE & India',
+  },
+  {
+    value: 'Dashboards & BI',
+    label: 'FP&A, Variance & HR Payroll',
+    context: 'Profit bridges, margins, EOSB gratuity & leave trackers',
   },
   {
     value: '3 Consecutive Years',
@@ -127,14 +132,9 @@ export const KEY_HIGHLIGHTS = [
     context: 'Statutory annual audits at Indian Oil Corp.',
   },
   {
-    value: 'UAE VAT & Corporate Tax',
-    label: 'VAT Filing, E-Invoicing & CT',
-    context: 'FTA VAT filing, Corporate Tax & TRN controls',
-  },
-  {
-    value: 'AML · CMA (USA)',
-    label: 'Compliance & Management Accounting',
-    context: 'AML · CMA Candidate · BCom',
+    value: 'UAE VAT, CT & AML',
+    label: 'Compliance & CMA (USA)',
+    context: 'VAT filing, Corporate Tax, AML · CMA Candidate',
   },
 ];
 
@@ -252,23 +252,24 @@ export const COMPETENCY_GROUPS: CompetencyGroup[] = [
       { label: 'Bank Reconciliation & Discrepancy Resolution' },
       { label: 'Month-End and Year-End Closing' },
       { label: 'P&L, Balance Sheet & Cash Flow Preparation' },
-      { label: 'Cash Management, Invoicing & Payroll Processing' },
+      { label: 'Cash Management, Invoicing & WPS Payroll Processing' },
+      { label: 'HR Payroll, EOSB Gratuity Accruals & Leave Tracking' },
       { label: 'Internal Controls & Audit-Ready Documentation' },
     ],
   },
   {
     id: 'mis-modeling',
     index: '02',
-    title: 'MIS Reporting & Financial Modeling',
+    title: 'Financial Analysis, Dashboards & Variance',
     category: 'modeling',
-    summary: 'Decision-ready executive MIS packs, driver-based financial models, and variance insights.',
+    summary: 'Executive KPI dashboards, budget-vs-actual variance bridges, and driver-based financial models.',
     items: [
-      { label: 'Monthly MIS Packs & Executive KPI Dashboards' },
-      { label: 'Budget vs. Actual Variance & Margin Analysis' },
-      { label: '3-Statement Financial & Cash Flow Modeling' },
-      { label: 'Cost-Center & Departmental Profitability Tracking' },
-      { label: 'Working Capital, AR/AP Aging & DSO Forecasting' },
-      { label: 'ERP-to-MIS Structured Reporting Pipelines' },
+      { label: 'Interactive Executive KPI & Board Dashboards' },
+      { label: 'Budget vs. Actual & YoY Variance Analysis' },
+      { label: 'Price / Volume / Mix Margin Decomposition' },
+      { label: 'Profit Bridge (Waterfall) & Root-Cause Commentary' },
+      { label: '3-Statement Financial & Rolling Cash Flow Modeling' },
+      { label: 'Cost-Center Profitability & Working Capital (DSO/Aging)' },
     ],
   },
   {
@@ -324,10 +325,10 @@ export const COMPETENCY_GROUPS: CompetencyGroup[] = [
     category: 'systems',
     summary: 'ERP accounting suites paired with advanced spreadsheet engineering and BI tooling.',
     items: [
-      { label: 'Advanced Excel', detail: 'XLOOKUP, SUMIFS, Pivot Tables, Power Query, Dynamic Models' },
+      { label: 'Advanced Excel & VBA', detail: 'Dynamic Dashboards, Slicers, XLOOKUP, Pivot Tables, Power Query & Macros' },
       { label: 'Google Workspace', detail: 'Google Sheets & Google Apps Script' },
       { label: 'ERP & Accounting', detail: 'Tally, Zoho Books, WINGS' },
-      { label: 'Business Intelligence', detail: 'Oracle BI & Automated MIS Templates' },
+      { label: 'BI & Dashboarding', detail: 'Oracle BI, Power Query Models & Automated Variance Packs' },
     ],
   },
   {

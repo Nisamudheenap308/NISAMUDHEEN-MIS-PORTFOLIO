@@ -3,6 +3,8 @@ import { initHeroCanvas } from './webgl/heroCanvas';
 import { initLightweight3DMotion } from './utils/motion3d';
 import { createCvPreviewUrl, downloadCvPdf } from './utils/cvDownload';
 import { SlidingTabBar } from './components/MotionPrimitives';
+import AnalyticsDashboard from './components/AnalyticsDashboard';
+import HrPayrollDashboard from './components/HrPayrollDashboard';
 import TaxAndVbaSuite from './components/TaxAndVbaSuite';
 import {
   CERTIFICATIONS,
@@ -259,6 +261,7 @@ export default function App() {
   const heroCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const copyTimerRef = useRef<number | null>(null);
   const cvTimerRef = useRef<number | null>(null);
+  const [activeSection, setActiveSection] = useState<string>('experience');
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -268,7 +271,29 @@ export default function App() {
     const cleanupHeroGl = initHeroCanvas(heroCanvasRef.current);
     const cleanupMotion3d = initLightweight3DMotion();
 
+    const sectionIds = ['experience', 'analytics', 'hr-payroll', 'tax-tools', 'credentials'];
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    let observer: IntersectionObserver | null = null;
+    if (sections.length > 0 && 'IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          if (visible[0]?.target.id) {
+            setActiveSection(visible[0].target.id);
+          }
+        },
+        { rootMargin: '-28% 0px -56% 0px', threshold: [0.05, 0.2, 0.5] }
+      );
+      sections.forEach((sec) => observer?.observe(sec));
+    }
+
     return () => {
+      observer?.disconnect();
       cleanupHeroGl();
       cleanupMotion3d();
       if (copyTimerRef.current !== null) {
@@ -461,16 +486,34 @@ export default function App() {
           </a>
 
           <nav className="header-nav" aria-label="Primary navigation">
-            <a href="#experience" className="nav-link">
+            <a
+              href="#experience"
+              className={`nav-link${activeSection === 'experience' ? ' is-active' : ''}`}
+            >
               Experience
             </a>
-            <a href="#competencies" className="nav-link">
-              Competencies
+            <a
+              href="#analytics"
+              className={`nav-link${activeSection === 'analytics' ? ' is-active' : ''}`}
+            >
+              Analytics
             </a>
-            <a href="#automation" className="nav-link">
-              Automation
+            <a
+              href="#hr-payroll"
+              className={`nav-link${activeSection === 'hr-payroll' ? ' is-active' : ''}`}
+            >
+              HR &amp; Payroll
             </a>
-            <a href="#credentials" className="nav-link">
+            <a
+              href="#tax-tools"
+              className={`nav-link${activeSection === 'tax-tools' ? ' is-active' : ''}`}
+            >
+              Tax &amp; VBA
+            </a>
+            <a
+              href="#credentials"
+              className={`nav-link${activeSection === 'credentials' ? ' is-active' : ''}`}
+            >
               Credentials
             </a>
           </nav>
@@ -515,8 +558,8 @@ export default function App() {
                 </h1>
 
                 <p className="hero-role-headline">
-                  Finance &amp; Accounting{' '}
-                  <span className="hero-role-gold">Professional</span>
+                  Financial Analyst &amp;{' '}
+                  <span className="hero-role-gold">Accounting Professional</span>
                 </p>
 
                 <div className="hero-signature-divider" aria-hidden="true">
@@ -551,9 +594,10 @@ export default function App() {
 
               <div className="hero-details-block">
                 <p className="hero-summary-brief">
-                  Dubai-based Accountant with 6+ years across full-cycle accounting, MIS reporting,
-                  finance systems modeling, UAE VAT filing, Corporate Tax compliance, and automated
-                  Excel, Power Query, and Google Apps Script workflows.
+                  Dubai-based Financial Analyst &amp; Accountant with 6+ years building executive BI
+                  dashboards, budget-vs-actual variance analysis, HR payroll &amp; UAE end-of-service
+                  (EOSB) leave trackers, full-cycle accounting, UAE VAT &amp; Corporate Tax
+                  compliance, and Excel/VBA automation.
                 </p>
 
                 <div className="hero-actions">
@@ -806,12 +850,18 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 3: Core Competencies, IFRS & Systems Matrix */}
+        {/* SECTION 2: Interactive Financial Analysis, BI Dashboards & Variance Studio */}
+        <AnalyticsDashboard />
+
+        {/* SECTION 3: HR, Payroll, End-of-Service (EOSB) & Leave Tracker Dashboard */}
+        <HrPayrollDashboard />
+
+        {/* SECTION 4: Core Competencies, IFRS & Systems Matrix */}
         <section id="competencies" className="section-block">
           <div className="container">
             <div className="section-header-row">
               <div>
-                <p className="section-kicker">02. Technical Capabilities</p>
+                <p className="section-kicker">04. Technical Capabilities</p>
                 <h2 className="section-title">Competencies, IFRS & Systems</h2>
                 <p className="section-lead">
                   Structured command over general ledger close, MIS reporting, financial modeling,
@@ -869,7 +919,7 @@ export default function App() {
           <div className="container">
             <div className="section-header-row">
               <div>
-                <p className="section-kicker">03. Applied Finance Engineering</p>
+                <p className="section-kicker">05. Applied Finance Engineering</p>
                 <h2 className="section-title">
                   Finance Systems Modeling, Automation &amp; UAE Tax Readiness
                 </h2>
@@ -1203,7 +1253,7 @@ export default function App() {
           <div className="container">
             <div className="section-header-row">
               <div>
-                <p className="section-kicker">05. Academic & Professional Standing</p>
+                <p className="section-kicker">07. Academic & Professional Standing</p>
                 <h2 className="section-title">Education, Certifications & Languages</h2>
               </div>
             </div>
@@ -1264,12 +1314,12 @@ export default function App() {
           <div className="container">
             <div className="contact-grid">
               <div>
-                <p className="section-kicker">06. Direct Contact</p>
+                <p className="section-kicker">08. Direct Contact</p>
                 <h2 className="section-title">Available in Dubai & across the UAE</h2>
                 <p className="section-lead">
-                  Open to Accountant, UAE VAT &amp; Corporate Tax Compliance, Audit Support, and
-                  Finance Automation roles where disciplined ledger control meets modern reporting
-                  workflows.
+                  Open to Financial Analyst, FP&amp;A &amp; Dashboard Reporting, Payroll &amp; EOSB
+                  Accounting, Senior Accountant, UAE VAT &amp; Corporate Tax, and Finance Automation
+                  roles across the UAE.
                 </p>
 
                 <div className="contact-channels">
@@ -1449,7 +1499,7 @@ export default function App() {
         <div className="container footer-inner">
           <span className="footer-brand">{PROFILE.name}</span>
           <span>
-            Dubai, UAE · Accountant · MIS &amp; Financial Modeling · UAE VAT &amp; Corporate Tax
+            Dubai, UAE · Financial Analyst · BI Dashboards · Variance &amp; HR Payroll · Accounting
           </span>
           <div className="footer-right">
             <a
